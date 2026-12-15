@@ -2,6 +2,21 @@
 
 End-to-end interactive Rock-Paper-Scissors web game driven by real-time webcam gesture recognition (`rock`, `paper`, `scissors`, `none`), paired with reproducible machine learning and deep learning comparative experiments.
 
+> **Quick Start for Teammates / Graders:** This repository already includes the trained model weights in `checkpoints/` (`svm.pkl`, `mlp.pt`, `cnn1d.pt`, `mobilenetv3.pt`) and `data/hand_landmarker.task`. You do **not** need to re-download the dataset or retrain to run the web demo!
+
+## Quick Start (Run the Web Game Directly)
+
+```powershell
+git clone https://github.com/trantor66/rps-gesture-ai.git
+cd rps-gesture-ai
+python -m venv .venv
+.\.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
+
+Then open `http://127.0.0.1:8000` in your browser and click **开启摄像头**.
+
 ## Project Structure
 
 ```text
@@ -80,12 +95,15 @@ python -m ml.run_experiments --seed 42 --kp-epochs 40 --img-epochs 12 --batch-si
 
 ### Latest Test Results (`num_test = 462`)
 
+- `results/metrics.csv` (baseline without 360° rotation augmentation): `mlp` & `mobilenetv3` reached `0.9567` Accuracy.
+- `results/metrics_v2.csv` (with ±180° rotation + horizontal flip augmentation for `mlp`/`cnn1d`/`mobilenetv3`, see `DEVLOG.md`):
+
 | Model | Accuracy | Macro-F1 | Avg Latency (ms/sample) |
 | --- | :---: | :---: | :---: |
-| `svm` | 0.9502 | 0.9497 | 0.182 |
-| `mlp` | 0.9567 | 0.9569 | 0.405 |
-| `cnn1d` | 0.9545 | 0.9545 | 0.427 |
-| `mobilenetv3` | 0.9567 | 0.9568 | 10.364 |
+| `svm` (no rotation aug) | 0.9502 | 0.9497 | 0.182 |
+| `mlp` (±180° aug) | 0.9416 | 0.9418 | 0.410 |
+| `cnn1d` (±180° aug) | 0.9329 | 0.9329 | 0.410 |
+| `mobilenetv3` (±180° aug) | 0.9307 | 0.9310 | 10.300 |
 
 ## 4. Launch Web Application
 
