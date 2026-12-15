@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手势控制石头剪刀布 — AI 实时识别系统</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✊✋✌️</span>
+      <div>
+        <h1>手势控制石头剪刀布</h1>
+        <p class="subtitle">MediaPipe + PyTorch / Scikit-Learn 实时推理演示系统</p>
+      </div>
+    </div>
+    <div class="status-pill" id="api-status">正在连接后端...</div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Column: Webcam + Overlay + Game Countdown -->
+    <section class="card camera-panel">
+      <div class="panel-header">
+        <h2>摄像头实时画面</h2>
+        <div class="controls-inline">
+          <label class="toggle">
+            <input type="checkbox" id="toggle-landmarks" checked />
+            <span>显示手部关键点</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="toggle-mirror" checked />
+            <span>镜像画面</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="video-stage">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="countdown-overlay" class="countdown hidden">3</div>
+        <div id="camera-placeholder" class="placeholder">
+          <p>点击下方按钮开启摄像头</p>
+          <button id="btn-start-cam" class="btn primary">开启摄像头</button>
+        </div>
+      </div>
+
+      <div class="arena-bar">
+        <button id="btn-play-round" class="btn accent" disabled>开始一局（3 秒倒计时）</button>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-smart-ai" />
+          <span>AI 频率自适应出拳</span>
+        </label>
+      </div>
+
+      <div id="round-result" class="round-result hidden">
+        <div class="vs-box">
+          <div class="fighter">
+            <span class="tag">你的手势</span>
+            <strong id="res-player">-</strong>
+          </div>
+          <div class="vs">VS</div>
+          <div class="fighter">
+            <span class="tag">AI 出拳</span>
+            <strong id="res-ai">-</strong>
+          </div>
+        </div>
+        <div id="res-verdict" class="verdict">准备就绪</div>
+      </div>
+    </section>
+
+    <!-- Right Column: Model Switch + Confidence + Scoreboard -->
+    <section class="sidebar">
+      <div class="card">
+        <div class="panel-header">
+          <h2>模型切换与性能</h2>
+          <span id="model-acc-badge" class="badge">Acc: --</span>
+        </div>
+        <div class="form-row">
+          <label for="model-select">当前推理模型：</label>
+          <select id="model-select"></select>
+        </div>
+        <div class="latency-row">
+          <div class="metric-chip">
+            <span>模型推理耗时</span>
+            <strong id="lat-model">-- ms</strong>
+          </div>
+          <div class="metric-chip">
+            <span>端到端总耗时</span>
+            <strong id="lat-total">-- ms</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header">
+          <h2>实时手势识别（5 帧平滑）</h2>
+          <span id="pred-badge" class="pred-label">none</span>
+        </div>
+        <div class="prob-list" id="prob-list">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header">
+          <h2>对战战绩统计</h2>
+          <button id="btn-reset-score" class="btn ghost small">清零</button>
+        </div>
+        <div class="score-grid">
+          <div class="score-box win">
+            <span>胜</span>
+            <strong id="score-win">0</strong>
+          </div>
+          <div class="score-box draw">
+            <span>平</span>
+            <strong id="score-draw">0</strong>
+          </div>
+          <div class="score-box loss">
+            <span>负</span>
+            <strong id="score-loss">0</strong>
+          </div>
+          <div class="score-box streak">
+            <span>连胜</span>
+            <strong id="score-streak">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="capture-canvas" class="hidden"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+model,accuracy,precision_macro,recall_macro,f1_macro,avg_latency_ms,num_test
+svm,0.9502,0.9504,0.9497,0.9497,0.182,462
+mlp,0.9567,0.9589,0.9563,0.9569,0.405,462
+cnn1d,0.9545,0.9563,0.9541,0.9545,0.427,462
+mobilenetv3,0.9567,0.958,0.9567,0.9568,10.364,462
