@@ -62,6 +62,9 @@ class KeypointDataset(Dataset):
             # Random horizontal flip (left/right hand & mirror invariance)
             if np.random.rand() < 0.5:
                 pts[:, 0] = -pts[:, 0]
+            # Random Z-axis flip (simulates palm-facing vs back-of-hand depth inversion)
+            if np.random.rand() < 0.5:
+                pts[:, 2] = -pts[:, 2]
             # Random 2D rotation in XY plane (-180 to +180 deg) for orientation invariance
             theta = np.random.uniform(-np.pi, np.pi)
             c, s = float(np.cos(theta)), float(np.sin(theta))
